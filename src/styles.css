@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@source "./**/*.{html,ts}";
+@source "../*.{html,ts}";
+
+@theme {
+  --color-gold: #b08d5a;
+  --color-gold-dark: #9a7a4c;
+  --color-navy: #1a1a2e;
+  --color-navy-dark: #111827;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}

@@ -1,0 +1,24 @@
+﻿<section id="services" class="py-20 px-6 bg-gray-50" aria-labelledby="services-heading">
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-14">
+      <p class="text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-3">Lo que hacemos</p>
+      <h2 id="services-heading" class="text-3xl md:text-4xl font-bold text-navy mb-4">Nuestros servicios</h2>
+      <p class="text-gray-500 max-w-xl mx-auto leading-relaxed">
+        Ofrecemos soluciones integrales de arquitectura, desde el concepto inicial hasta la
+        entrega final, con rigor técnico y sensibilidad estética.
+      </p>
+    </header>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none m-0 p-0" role="list">
+      @for (service of services(); track service.title) {
+        <li class="bg-white border border-gray-200 rounded-lg p-8 transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
+          <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-5 text-2xl" aria-hidden="true">
+            {{ service.emoji }}
+          </div>
+          <h3 class="text-base font-semibold text-navy mb-3">{{ service.title }}</h3>
+          <p class="text-gray-500 text-sm leading-relaxed m-0">{{ service.description }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

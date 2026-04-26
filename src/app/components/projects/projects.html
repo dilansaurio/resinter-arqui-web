@@ -1,0 +1,121 @@
+﻿<section id="projects" class="py-20 px-6 bg-white" aria-labelledby="projects-heading">
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-14">
+      <p class="text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-3">Portafolio</p>
+      <h2 id="projects-heading" class="text-3xl md:text-4xl font-bold text-navy mb-4">Proyectos destacados</h2>
+      <p class="text-gray-500 max-w-xl mx-auto leading-relaxed">
+        Una selección de obras que reflejan nuestra filosofía de diseño: rigor técnico,
+        identidad contextual y experiencia espacial.
+      </p>
+    </header>
+
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none m-0 p-0" role="list">
+      @for (project of projects(); track project.id) {
+        <li>
+          <button
+            type="button"
+            (click)="openModal(project)"
+            class="w-full text-left rounded-lg overflow-hidden border border-gray-200 transition-all duration-200 hover:shadow-xl hover:-translate-y-1 block cursor-pointer"
+            [attr.aria-label]="'Ver detalle de ' + project.title"
+          >
+            <div class="h-56 relative overflow-hidden">
+              <img
+                [src]="project.images[0]"
+                [alt]="project.imageAlt"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-linear-to-t from-navy/40 to-transparent"
+                aria-hidden="true"
+              ></div>
+            </div>
+            <div class="p-5">
+              <span class="text-[0.7rem] tracking-[0.15em] uppercase text-gold font-semibold">{{ project.category }}</span>
+              <h3 class="text-base font-semibold text-navy mt-1.5 mb-3">{{ project.title }}</h3>
+              <p class="flex justify-between text-xs text-gray-400 m-0">
+                <span>{{ project.location }}</span>
+                <span>{{ project.year }}</span>
+              </p>
+            </div>
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Modal -->
+@if (selectedProject()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'modal-title-' + selectedProject()!.id"
+    (click)="closeModal()"
+  >
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <!-- Panel -->
+    <div
+      class="relative bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Close button -->
+      <button
+        type="button"
+        (click)="closeModal()"
+        class="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-600 hover:bg-white hover:text-navy transition-colors shadow"
+        aria-label="Cerrar modal"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Imagen principal -->
+      <div class="w-full h-72 sm:h-80 overflow-hidden rounded-t-xl">
+        <img
+          [src]="selectedProject()!.images[activeImageIndex()]"
+          [alt]="selectedProject()!.imageAlt"
+          class="w-full h-full object-cover transition-opacity duration-200"
+        />
+      </div>
+
+      <!-- Miniaturas -->
+      @if (selectedProject()!.images.length > 1) {
+        <div class="flex gap-2 px-5 pt-3 pb-1 overflow-x-auto">
+          @for (img of selectedProject()!.images; track $index) {
+            <button
+              type="button"
+              (click)="activeImageIndex.set($index)"
+              [attr.aria-label]="'Ver imagen ' + ($index + 1)"
+              [attr.aria-pressed]="activeImageIndex() === $index"
+              class="shrink-0 rounded-md overflow-hidden border-2 transition-all duration-150"
+              [class.border-gold]="activeImageIndex() === $index"
+              [class.border-transparent]="activeImageIndex() !== $index"
+            >
+              <img
+                [src]="img"
+                [alt]="selectedProject()!.imageAlt + ' — imagen ' + ($index + 1)"
+                class="h-16 w-24 object-cover block"
+              />
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Contenido -->
+      <div class="px-6 pt-4 pb-7">
+        <p class="text-[0.65rem] tracking-[0.2em] uppercase text-gold font-semibold mb-2">
+          {{ selectedProject()!.category }} · {{ selectedProject()!.location }} · {{ selectedProject()!.year }}
+        </p>
+        <h3 [id]="'modal-title-' + selectedProject()!.id" class="text-2xl font-bold text-navy mb-1">
+          {{ selectedProject()!.title }}
+        </h3>
+        <p class="text-base text-gray-500 font-medium mb-4">{{ selectedProject()!.subtitle }}</p>
+        <p class="text-gray-600 leading-relaxed text-sm">{{ selectedProject()!.description }}</p>
+      </div>
+    </div>
+  </div>
+}

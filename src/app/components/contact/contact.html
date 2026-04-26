@@ -1,0 +1,92 @@
+﻿<section id="contact" class="py-20 px-6 bg-navy text-white" aria-labelledby="contact-heading">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-16 items-start">
+    <div>
+      <p class="text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-3">Hablemos</p>
+      <h2 id="contact-heading" class="text-3xl md:text-4xl font-bold mb-4">¿Tienes un proyecto en mente?</h2>
+      <p class="text-white/70 leading-relaxed mb-8">
+        Cuéntanos tu idea. Nuestro equipo evaluará tus necesidades y te contactará en menos de 48 horas.
+      </p>
+      <address class="not-italic text-sm text-white/70 flex flex-col gap-4">
+        <p class="m-0">
+          <strong class="text-white block mb-1">Dirección</strong>
+          Av. Arquitectura 1240, Miraflores<br />La serena, Chile
+        </p>
+        <p class="m-0">
+          <strong class="text-white block mb-1">Correo</strong>
+          <a href="mailto:info@resinter.cl" class="text-gold no-underline hover:underline">info&#64;resinter.cl</a>
+        </p>
+        <p class="m-0">
+          <strong class="text-white block mb-1">Teléfono</strong>
+          <a href="tel:+56987654321" class="text-gold no-underline hover:underline">+56 X XXX XXX</a>
+        </p>
+      </address>
+    </div>
+
+    <form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Formulario de contacto">
+      <div class="flex flex-col gap-1.5">
+        <label for="name" class="text-sm font-medium text-white/85">Nombre <span aria-hidden="true">*</span></label>
+        <input
+          id="name" type="text" autocomplete="name"
+          class="bg-white/8 border border-white/20 rounded px-4 py-3 text-white placeholder:text-white/30 transition-colors focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
+          [class.border-red-400]="isInvalid('name')"
+          formControlName="name"
+          [attr.aria-invalid]="isInvalid('name')"
+          aria-describedby="name-error"
+        />
+        @if (isInvalid('name')) {
+          <p id="name-error" class="text-xs text-red-400 m-0" role="alert">Ingresa tu nombre completo.</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="email" class="text-sm font-medium text-white/85">Correo electrónico <span aria-hidden="true">*</span></label>
+        <input
+          id="email" type="email" autocomplete="email"
+          class="bg-white/8 border border-white/20 rounded px-4 py-3 text-white placeholder:text-white/30 transition-colors focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
+          [class.border-red-400]="isInvalid('email')"
+          formControlName="email"
+          [attr.aria-invalid]="isInvalid('email')"
+          aria-describedby="email-error"
+        />
+        @if (isInvalid('email')) {
+          <p id="email-error" class="text-xs text-red-400 m-0" role="alert">Ingresa un correo válido.</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="subject" class="text-sm font-medium text-white/85">Asunto <span aria-hidden="true">*</span></label>
+        <input
+          id="subject" type="text"
+          class="bg-white/8 border border-white/20 rounded px-4 py-3 text-white placeholder:text-white/30 transition-colors focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
+          [class.border-red-400]="isInvalid('subject')"
+          formControlName="subject"
+          [attr.aria-invalid]="isInvalid('subject')"
+          aria-describedby="subject-error"
+        />
+        @if (isInvalid('subject')) {
+          <p id="subject-error" class="text-xs text-red-400 m-0" role="alert">Ingresa el asunto.</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="message" class="text-sm font-medium text-white/85">Mensaje <span aria-hidden="true">*</span></label>
+        <textarea
+          id="message" rows="5"
+          class="bg-white/8 border border-white/20 rounded px-4 py-3 text-white placeholder:text-white/30 transition-colors focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 resize-y min-h-30"
+          [class.border-red-400]="isInvalid('message')"
+          formControlName="message"
+          [attr.aria-invalid]="isInvalid('message')"
+          aria-describedby="message-error"
+        ></textarea>
+        @if (isInvalid('message')) {
+          <p id="message-error" class="text-xs text-red-400 m-0" role="alert">El mensaje debe tener al menos 20 caracteres.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="self-start bg-gold text-white px-8 py-3.5 rounded font-semibold text-sm cursor-pointer border-0 transition-colors hover:bg-gold-dark"
+      >Enviar mensaje</button>
+    </form>
+  </div>
+</section>
