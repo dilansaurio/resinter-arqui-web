@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     component: ArchitecturePage,
-    title: 'Resinter Arquitectura',
+    title: 'Resinter Construcción',
   },
   {
     path: '**',
